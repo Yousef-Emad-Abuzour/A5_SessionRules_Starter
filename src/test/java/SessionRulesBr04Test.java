@@ -1,0 +1,26 @@
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.time.LocalDateTime;
+
+import org.junit.jupiter.api.Test;
+
+public class SessionRulesBr04Test {
+
+	@Test
+    void noticeOf1h59m_isTooLate() {
+        // Arrange
+        SessionRules rules = new SessionRules();
+        LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
+        LocalDateTime now = start.minusMinutes(119);
+
+        // Act
+        RuleViolationException error = assertThrows(RuleViolationException.class,
+                () -> rules.checkNotice(now, start));
+
+        // Assert
+        assertEquals("TOO_LATE", error.getCode());
+    }
+
+}
