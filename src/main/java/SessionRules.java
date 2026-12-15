@@ -9,7 +9,10 @@ import java.util.Set;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
-	private static final Duration cancel = Duration.ofHours(4);
+
+    private static final int min = 30;
+    private static final int max = 120;
+    private static final Duration cancel = Duration.ofHours(4);
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
     	return Duration.between(now, start)
@@ -18,7 +21,12 @@ public class SessionRules {
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
-        // stub
+    	if (minutes < min || minutes > max) {
+    	    throw new RuleViolationException(
+    	        "INVALID_DURATION",
+    	        "Session duration must be in range [30-120]."
+    	    );
+    	}
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
