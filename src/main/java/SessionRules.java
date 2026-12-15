@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
@@ -7,13 +8,15 @@ import java.util.Set;
  * Do not write code here until a failing test asks for it (red, green, refactor).
  * Only the owner of a rule changes that rule's method.
  */
-
 public class SessionRules {
-private static final int min = 30;
-private static final int max= 120;
+
+    private static final int min = 30;
+    private static final int max = 120;
+    private static final Duration cancel = Duration.ofHours(4);
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-        return false; // stub
+    	return Duration.between(now, start)
+    	        .compareTo(cancel) < 0;
     }
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
