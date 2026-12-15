@@ -17,6 +17,14 @@ class SessionRulesBR03Test {
 	        
 	      
 	    }
-	  
+	  @Test
+	  void totalOfExactly300Minutes_isAccepted() {
+	      // Arrange
+	      SessionRules rules = new SessionRules();
+
+	      // Act and Assert
+	      assertDoesNotThrow(
+	          () -> rules.checkWeeklyLimit(180, 120));
+	  }
 	 
 	}
