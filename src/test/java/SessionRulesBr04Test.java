@@ -67,4 +67,22 @@ public class SessionRulesBr04Test {
 	}
 	
 	
+	@Test
+	void startEqualToNow_isTooLate() {
+
+	    // Arrange
+	    SessionRules rules = new SessionRules();
+	    LocalDateTime now = LocalDateTime.of(2026, 12, 16, 16, 0);
+	    LocalDateTime start = now;
+
+	    // Act
+	    RuleViolationException error = assertThrows(
+	        RuleViolationException.class,
+	        () -> rules.checkNotice(now, start)
+	    );
+
+	    // Assert
+	    assertEquals("TOO_LATE", error.getCode());
+	}
+	
 }
