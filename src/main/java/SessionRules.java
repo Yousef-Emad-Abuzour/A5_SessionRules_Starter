@@ -1,7 +1,7 @@
 import java.time.LocalDateTime;
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
-import java.time.Duration;
 
 /**
  * A5 Session Rules. Every method is an empty stub.
@@ -11,15 +11,24 @@ import java.time.Duration;
 public class SessionRules {
 
 	private static final Duration MIN_NOTICE = Duration.ofHours(2);
-	
+	private static final int min = 30;
+	private static final int max = 120;
+	private static final int WEEKLY_LIMIT = 300;
+	private static final Duration cancel = Duration.ofHours(4);
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-        return false; // stub
+    	return Duration.between(now, start)
+    	        .compareTo(cancel) < 0;
     }
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
-        // stub
+    	if (minutes < min || minutes > max) {
+    	    throw new RuleViolationException(
+    	        "INVALID_DURATION",
+    	        "Session duration must be in range [30-120]."
+    	    );
+    	}
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
@@ -37,7 +46,18 @@ public class SessionRules {
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
-        // stub
+    	  if (bookedMinutes < 0 || newMinutes <0) {
+    	        throw new IllegalArgumentException(
+    	            "Minutes cannot be negative."
+    	        );
+    	    }
+    	if (bookedMinutes + newMinutes > WEEKLY_LIMIT) {
+    		throw new RuleViolationException(
+			 "WEEKLY_LIMIT_EXCEEDED",
+			 "Weekly limit exceeds 300 minutes."
+			 );
+    	}
+
     }
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
