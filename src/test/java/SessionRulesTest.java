@@ -20,6 +20,7 @@ class SessionRulesTest {
         // Assert
         assertTrue(result, "Cancelling 3 hours before start should be late");
     }
+    
     @Test
     void cancelfiveHoursBeforeStart_notLate() {
         // Arrange
@@ -33,4 +34,22 @@ class SessionRulesTest {
         // Assert
         assertFalse(result, "Cancelling 5 hours before start should not be late");
     }
+    @Test
+    void cancelFourHoursBeforeStart_isNotLate() {
+
+        // Arrange
+        SessionRules rules = new SessionRules();
+        LocalDateTime start =
+            LocalDateTime.of(2026, 12, 16, 16, 0);
+        LocalDateTime now = start.minusHours(4);
+
+        // Act
+        boolean result =
+            rules.isLateCancellation(now, start);
+
+        // Assert
+        assertFalse(result,
+            "Cancelling exactly 4 hours before start should not be late");
+    }
+    
 }
