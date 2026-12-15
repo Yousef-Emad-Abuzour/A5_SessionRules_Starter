@@ -9,11 +9,12 @@ import java.util.Set;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
-	  private static final int min = 30;
-	    private static final int max = 120;
-	    private static final int WEEKLY_LIMIT = 300;
-	    private static final Duration cancel = Duration.ofHours(4);
-	    
+
+	private static final Duration MIN_NOTICE = Duration.ofHours(2);
+	private static final int min = 30;
+	private static final int max = 120;
+	private static final int WEEKLY_LIMIT = 300;
+	private static final Duration cancel = Duration.ofHours(4);
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
     	return Duration.between(now, start)
@@ -32,7 +33,15 @@ public class SessionRules {
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
-        // stub
+
+        if (Duration.between(now, start).compareTo(MIN_NOTICE) < 0) {
+
+            throw new RuleViolationException(
+                "TOO_LATE",
+                "Sessions need at least 2 hours' notice"
+            );
+
+        }
     }
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
