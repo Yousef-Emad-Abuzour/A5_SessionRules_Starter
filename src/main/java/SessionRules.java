@@ -7,8 +7,10 @@ import java.util.Set;
  * Do not write code here until a failing test asks for it (red, green, refactor).
  * Only the owner of a rule changes that rule's method.
  */
-public class SessionRules {
 
+public class SessionRules {
+private static final int min = 30;
+private static final int max= 120;
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
         return false; // stub
@@ -16,7 +18,7 @@ public class SessionRules {
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
-    	if (minutes < 30 || minutes > 120) {
+    	if (minutes < min || minutes > max) {
     	    throw new RuleViolationException(
     	        "INVALID_DURATION",
     	        "Session duration must be in range [30-120]."
