@@ -35,5 +35,18 @@ public class SessionRulesBr04Test {
 
 	    assertDoesNotThrow(() -> rules.checkNotice(now, start));
 	}
+	
+	@Test
+	void noticeOf3h_isAccepted() {
 
+	    // Arrange
+	    SessionRules rules = new SessionRules();
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
+	    LocalDateTime now = start.minusHours(3);
+
+	    // Act and Assert
+	    assertDoesNotThrow(() -> rules.checkNotice(now, start));
+	}
+	
+	
 }
