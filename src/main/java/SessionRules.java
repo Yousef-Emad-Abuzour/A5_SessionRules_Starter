@@ -10,6 +10,8 @@ import java.time.Duration;
  */
 public class SessionRules {
 
+	private static final Duration MIN_NOTICE = Duration.ofHours(2);
+	
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
         return false; // stub
@@ -23,7 +25,7 @@ public class SessionRules {
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
 
-        if (Duration.between(now, start).compareTo(Duration.ofHours(2)) < 0) {
+        if (Duration.between(now, start).compareTo(MIN_NOTICE) < 0) {
 
             throw new RuleViolationException(
                 "TOO_LATE",
