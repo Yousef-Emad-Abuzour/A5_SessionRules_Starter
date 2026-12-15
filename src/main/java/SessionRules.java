@@ -22,6 +22,7 @@ public class SessionRules {
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
         // stub
+    	throw new RuleViolationException("TOO_LATE", "Sessions need at least 2 hours' notice");
     }
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */

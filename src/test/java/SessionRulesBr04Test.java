@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 public class SessionRulesBr04Test {
 
+	
+
 	@Test
     void noticeOf1h59m_isTooLate() {
         // Arrange
