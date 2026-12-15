@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
@@ -8,16 +9,25 @@ import java.util.Set;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
-	private static final int weekly_limit = 300;
-	
+	  private static final int min = 30;
+	    private static final int max = 120;
+	    private static final int WEEKLY_LIMIT = 300;
+	    private static final Duration cancel = Duration.ofHours(4);
+	    
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-        return true; // stub
+    	return Duration.between(now, start)
+    	        .compareTo(cancel) < 0;
     }
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
-        // stub
+    	if (minutes < min || minutes > max) {
+    	    throw new RuleViolationException(
+    	        "INVALID_DURATION",
+    	        "Session duration must be in range [30-120]."
+    	    );
+    	}
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
@@ -32,7 +42,7 @@ public class SessionRules {
     	            "Minutes cannot be negative."
     	        );
     	    }
-    	if (bookedMinutes + newMinutes > weekly_limit) {
+    	if (bookedMinutes + newMinutes > WEEKLY_LIMIT) {
     		throw new RuleViolationException(
 			 "WEEKLY_LIMIT_EXCEEDED",
 			 "Weekly limit exceeds 300 minutes."
