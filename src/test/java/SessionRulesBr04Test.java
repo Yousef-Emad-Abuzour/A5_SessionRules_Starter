@@ -85,4 +85,16 @@ public class SessionRulesBr04Test {
 	    assertEquals("TOO_LATE", error.getCode());
 	}
 	
+	
+	@Test
+	void noticeOf2h1m_isAccepted() {
+
+	    // Arrange
+	    SessionRules rules = new SessionRules();
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
+	    LocalDateTime now = start.minusMinutes(121);
+
+	    // Act and Assert
+	    assertDoesNotThrow(() -> rules.checkNotice(now, start));
+	}
 }
