@@ -14,5 +14,9 @@ class SessionRulesBR03Test {
 
 	        assertEquals("WEEKLY_LIMIT_EXCEEDED",
 	                     error.getCode());
+	        
+	      
 	    }
+	  
+	 
 	}
